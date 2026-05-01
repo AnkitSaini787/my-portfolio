@@ -35,7 +35,7 @@ export default function Hero() {
             transition={{ delay: 0.3 }}
             className="mb-6"
           >
-            <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-4">
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight mb-4">
               Hi 👋, I'm <span className="text-gradient">AnkiT SaiNi</span>
             </h1>
             <h3 className="text-xl md:text-2xl text-muted-foreground font-medium mb-6">
