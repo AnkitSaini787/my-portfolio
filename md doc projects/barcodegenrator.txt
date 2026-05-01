@@ -1,0 +1,51 @@
+# Barcode & QR Code Generator - Android Application
+
+## 📌 Overview
+**Barcode & QR Code Generator** is a fast, reliable, and native Android application designed to seamlessly generate, scan, and manage various types of barcodes. Built with Java and the Android SDK, this utility app acts as a complete solution for barcode management. It features offline SQLite storage, automatic PDF report generation for scanned items, and a robust monetization model using Google AdMob, all wrapped in a clean, Material Design user interface.
+
+## 🚀 Key Features
+- **Multi-Format Barcode Generation:** Generate high-resolution barcodes and QR codes instantly. Supported formats include **QR Code, Code 128, Code 39, EAN-13, and UPC-A**.
+- **Integrated Smart Scanner:** A built-in, fast, and accurate barcode scanner utilizing the device's camera to read almost any standard barcode format.
+- **Instant PDF Exporting:** Upon scanning a code, the app automatically generates and downloads a structured **PDF report** to the device containing the scanned data, timestamp, and visual barcode.
+- **Offline History Management:** All generated and scanned barcodes are automatically saved to a local **SQLite database**, allowing users to revisit and manage their history without an internet connection.
+- **Smart Monetization & App Open Ads:** Strategically integrated **Google AdMob** (Banner, Interstitial, and Lifecycle App Open Ads) to maximize revenue while maintaining a smooth user experience.
+- **In-App Reviews:** Integrated with the **Google Play Core API** to prompt satisfied users for a Play Store review after a set number of successful interactions.
+
+## 🛠 Technical Stack
+
+### Core Android Development
+- **Language:** Java
+- **Architecture/Framework:** Native Android SDK (Min SDK 24, Target SDK 35)
+- **UI Components:** Android Material Components, `ConstraintLayout`, `RecyclerView`
+
+### Libraries & Dependencies
+- **ZXing (Zebra Crossing):** Core engine for both encoding (generating) and decoding (scanning) barcodes.
+- **iText PDF (`com.itextpdf`):** Used to programmatically construct, format, and export PDF reports of scanned barcodes.
+- **Glide:** Efficient image loading and caching library.
+- **SQLite (`SQLiteOpenHelper`):** Relational database used for persisting generated and scanned barcode histories locally. Base64 encoding is utilized to store barcode bitmaps directly within the database.
+
+### Monetization & User Engagement
+- **Google AdMob SDK:** For displaying Banner and Interstitial advertisements.
+- **AndroidX Lifecycle Process:** Utilized to manage App Open ads seamlessly when the app comes into the foreground.
+- **Google Play In-App Review API:** Triggers native rating dialogs to boost Play Store visibility.
+
+## 🏗 Architecture & Workflow
+
+1. **Barcode Generation Flow:**
+   - The user inputs a string and selects the desired format from an `AutoCompleteTextView` dropdown.
+   - The specific ZXing `Writer` class (e.g., `QRCodeWriter`, `EAN13Writer`) encodes the text into a `BitMatrix`.
+   - The matrix is converted into an Android `Bitmap` and rendered on a `ShapeableImageView`.
+   
+2. **Smart Scanning & PDF Flow:**
+   - The user initiates the scanner via `IntentIntegrator`.
+   - Once a barcode is read, the app extracts the text payload.
+   - A visual QR representation of the scanned text is generated on the fly.
+   - `iText PDF` constructs a document incorporating the timestamp, text, and the generated image, saving it directly to the user's `Downloads/ScannedBarcodes` directory.
+   
+3. **Data Persistence Strategy:**
+   - Generated barcodes are serialized into Base64 byte arrays.
+   - The data is stored in a structured SQLite table (`id`, `text`, `type`, `image`, `is_scanned`).
+   - The `is_scanned` boolean flag allows the application to cleanly separate user-generated content from camera-scanned content when rendering lists via `RecyclerView`.
+
+## 💡 Real-World Problem Solved
+Many barcode scanning apps on the market either only scan or only generate. This application provides a unified, two-way utility tool. Furthermore, the **automatic PDF reporting** feature solves a critical problem for logistics, inventory management, and ticketing users who require verifiable proof and documentation of scanned items.

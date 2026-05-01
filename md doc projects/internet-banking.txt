@@ -1,0 +1,51 @@
+# Internet Banking System (iBank)
+
+## 📌 Project Overview
+The **Internet Banking System (iBank)** is a comprehensive web-based banking application designed to simulate real-world financial operations. It provides a secure and interactive environment for clients to manage their bank accounts, perform financial transactions, and track their financial history. The system also includes robust administrative and staff portals for managing bank operations, users, and monitoring overall financial analytics.
+
+## 🛠️ Technology Stack
+This project is built using a classic, robust LAMP/XAMPP stack architecture:
+- **Backend:** PHP (Compatible with PHP 5, 7, and 8)
+- **Database:** MySQL (Relational database management for storing user data, transactions, and system settings)
+- **Frontend:** HTML5, CSS3, JavaScript
+- **UI Frameworks & Libraries:** 
+  - **Bootstrap:** For responsive design and layout.
+  - **AdminLTE:** Used for designing the intuitive backend dashboards.
+  - **jQuery:** For DOM manipulation and AJAX interactions.
+  - **CanvasJS & Chart.js:** For rendering interactive data visualization charts on the dashboard.
+  - **FontAwesome:** For intuitive iconography.
+
+## 🚀 Key Features & Use Cases
+The application is divided into three primary portals, each tailored to specific user roles:
+
+### 1. Client Portal
+- **User Authentication:** Secure registration and login system for bank clients.
+- **Account Management:** Clients can open and manage multiple types of accounts (Savings, Current, Fixed Deposit, etc.).
+- **Financial Transactions:** Seamlessly perform core banking operations:
+  - **Deposits:** Add funds to the account.
+  - **Withdrawals:** Withdraw funds securely.
+  - **Transfers:** Transfer money between different accounts.
+- **Transaction History:** View detailed statements and balance inquiries.
+
+### 2. Staff / Teller Portal
+- **Client Management:** Ability to add new clients, view client details, and manage client bank accounts.
+- **Transaction Processing:** Oversee and validate deposits, withdrawals, and transfers made by clients.
+- **Reporting:** Generate and view financial reports on banking operations.
+
+### 3. Admin Portal
+- **Complete System Control:** Admins have superuser access to manage system settings, staff members, and clients.
+- **Advanced Analytics Dashboard:** Visualizes critical banking metrics, such as:
+  - Total number of clients, staff, and active accounts.
+  - Total deposits, withdrawals, and transfers volume.
+  - Graphical representation of transaction types and account categories using interactive pie charts.
+- **Role Management:** Ability to onboard new staff members and configure account types.
+
+## 💡 Purpose & Highlights for Portfolio
+This project demonstrates a strong understanding of:
+- **Full-Stack Web Development:** Connecting a customized frontend with a data-driven backend.
+- **Role-Based Access Control (RBAC):** Implementing secure sessions and routing depending on whether the user is an Admin, Staff, or Client.
+- **Database Management & SQL:** Designing relational schemas to handle complex financial transactions accurately while calculating real-time wallet balances.
+- **Data Visualization:** Integrating external libraries to turn raw database metrics into visually appealing and understandable analytics.
+
+---
+*Note: This project serves as an excellent demonstration of building secure, multi-tier web applications handling sensitive data like financial transactions.*

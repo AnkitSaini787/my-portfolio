@@ -1,0 +1,77 @@
+# MoBiStock - Mobile Shop Inventory & Billing System 📱📈
+
+**MoBiStock** is a comprehensive, offline-first Android application designed specifically for mobile retail shops. It streamlines daily operations by managing inventory, tracking IMEI numbers, generating sales bills, and providing deep insights into profits and stock levels. Built with modern Android development practices, it offers a fast, fluid, and intuitive user experience.
+
+## 🛠️ Technology Stack & Architecture
+
+This project was built from the ground up utilizing the latest Android technologies and best practices to ensure maintainability, scalability, and performance.
+
+### Core Technologies
+*   **Language:** Kotlin (100%)
+*   **UI Toolkit:** Jetpack Compose & Material Design 3 (M3)
+*   **Minimum SDK:** API 24 (Android 7.0)
+*   **Target SDK:** API 36
+
+### Architecture & Design Patterns
+*   **Architecture Pattern:** MVVM (Model-View-ViewModel)
+*   **Repository Pattern:** Abstracts the data layer, providing a clean API for the ViewModels to interact with the local database.
+*   **State Management:** Kotlin StateFlow and Coroutines for reactive, lifecycle-aware UI updates.
+
+### Libraries & Frameworks
+*   **Local Database (SQLite):** Custom implementation using `SQLiteOpenHelper` with complex relational queries (Devices, Accessories, IMEIs, Sales, Alerts). Completely offline architecture without reliance on third-party ORMs.
+*   **Jetpack Navigation Compose:** Single-activity architecture with a robust compose-based navigation graph.
+*   **Jetpack DataStore (Preferences):** Used for lightweight, asynchronous, and safe local storage of user preferences (like Light/Dark Theme settings).
+*   **Coroutines & Flow:** For asynchronous database operations and reactive streams.
+*   **Android FileProvider:** Securely sharing generated files (PDFs, CSVs, Database Backups) to external apps.
+
+---
+
+## ✨ Key Features & Modules
+
+### 1. 📊 Interactive Dashboard
+*   Provides a high-level overview of shop performance.
+*   Displays critical metrics: Total Investment, Current Stock Value, Total Revenue, and Total Profit.
+*   Visualizes low stock alerts to proactively restock items.
+
+### 2. 📦 Advanced Inventory Management
+*   **Device & Accessory Tracking:** Separate flows for managing smartphones (Devices) and other items (Accessories).
+*   **Stock Monitoring:** Real-time calculation of available vs. sold quantities.
+*   **Restocking System:** Easy updating of quantities and purchase prices.
+
+### 3. 🏷️ Dedicated IMEI Tracking
+*   Robust IMEI tracking system preventing duplicate entries.
+*   Links individual IMEIs to specific devices.
+*   Automatically updates IMEI status (Available -> Sold) when a sale is processed.
+
+### 4. 🛒 Sales & Billing System
+*   **Smart Cart System:** Add multiple products (devices and accessories) to a single sale.
+*   **Discount & Profit Calculation:** Real-time calculation of final prices, applied discounts, and net profit per item.
+*   **Customer Records:** Stores customer names and phone numbers associated with the bill.
+
+### 5. 📈 Profit & Analytics
+*   Dedicated profit screen to analyze revenue and profit margins over custom date ranges (Daily, Weekly, Monthly).
+*   Identifies top-selling products to optimize future inventory purchases.
+
+### 6. 🔔 Alert System
+*   Automated notifications for low stock thresholds.
+*   Unread alert counters to ensure the shop owner never misses a critical inventory update.
+
+### 7. ⚙️ Settings & Data Export (More)
+*   **Dynamic Theming:** Seamless switching between Light, Dark, and System default themes.
+*   **Data Export & Backup:** Ability to generate and export inventory/sales reports (PDF/CSV) and perform full database backups for security.
+
+---
+
+## 💡 Technical Highlights & Problem Solving
+
+*   **Offline-First Approach:** By designing a robust custom SQLite database structure with strict Foreign Key constraints and Cascade Deletions, the app guarantees 100% data integrity without needing an internet connection.
+*   **Complex Relational Queries:** Handled complex `JOIN` operations natively in SQLite to calculate dynamic metrics like "Total Profit" and "Stock Value" directly at the database level, optimizing performance.
+*   **Reactive UI with Compose:** Replaced legacy XML layouts entirely with Jetpack Compose. This resulted in highly reusable UI components (custom cards, dialogs, form fields) and a significant reduction in UI code complexity.
+*   **Safe Data Handling:** Utilized Jetpack DataStore instead of deprecated SharedPreferences for asynchronous and thread-safe user preference management.
+
+---
+
+## 🚀 Future Roadmap (Optional for Portfolio)
+*   Cloud Sync / Backup using Firebase.
+*   Bluetooth Thermal Printer integration for instant physical receipt printing.
+*   Barcode / QR Code scanner for rapid IMEI entry and product checkout.

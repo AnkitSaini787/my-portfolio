@@ -1,0 +1,61 @@
+# Trackify - Live GPS Tracking App
+
+## 📌 Project Overview
+**Trackify** is a comprehensive, real-time GPS tracking and vehicle management application built natively for Android. Designed to provide users with precise location tracking, emergency SOS capabilities, and detailed analytics, Trackify serves as a complete solution for personal and fleet vehicle monitoring. The app emphasizes real-time data synchronization, robust security, and an intuitive, modern user interface.
+
+## 🚀 Key Features
+* **Real-Time Live Tracking:** View the exact live location of vehicles on an interactive map with minimal latency.
+* **Geofencing & Alerts:** Create custom geographical boundaries (Geofences) and receive instant push notifications when a vehicle enters or exits the designated safe zones.
+* **SOS Emergency System:** One-tap SOS feature that instantly broadcasts the user's current location to predefined emergency contacts.
+* **Location Sharing:** Securely share live location links with family and friends for a defined period.
+* **Track History & Reports:** Access historical route playback and generate comprehensive movement reports.
+* **Multi-Vehicle Management:** Seamlessly add, manage, and monitor multiple tracking devices/vehicles from a single dashboard.
+* **Multi-language Support:** Fully localized application supporting multiple languages (including Hindi) for a wider user base.
+* **Subscription Management:** Built-in module for handling user subscriptions and premium features access.
+
+## 🛠️ Technology Stack (What I Used)
+
+### Core Technologies
+* **Language:** Kotlin (100% Kotlin codebase)
+* **UI Framework:** Jetpack Compose (Modern, declarative UI toolkit)
+* **Architecture:** MVVM (Model-View-ViewModel) for clean separation of concerns and testability.
+
+### Android Jetpack & Libraries
+* **Navigation Compose:** For seamless, type-safe navigation between screens without fragments.
+* **ViewModel & StateFlow:** Reactive state management across the application.
+* **Google Maps Compose:** Integrating rich, interactive, and customizable maps directly within the Compose UI.
+* **Google Play Services (Location):** For highly accurate background and foreground location fetching.
+
+### Backend & Cloud Services (Firebase)
+* **Firebase Authentication:** Secure user authentication supporting Email/Password and Google Sign-In.
+* **Firebase Realtime Database:** To handle ultra-low latency, real-time location updates of moving vehicles.
+* **Cloud Firestore:** For structured, scalable storage of user profiles, device metadata, and historical reports.
+* **Firebase Cloud Messaging (FCM):** Delivering reliable, real-time push notifications for geofence breaches and SOS alerts.
+* **Firebase Cloud Storage:** For storing user avatars and vehicle images.
+
+## ⚙️ Architecture & How It Works
+
+1. **Location Fetching & Foreground Services:**
+   Trackify utilizes an Android Foreground Service coupled with the Fused Location Provider Client to continuously monitor the device's GPS coordinates, even when the app is in the background or killed. This ensures no gap in tracking.
+
+2. **Real-time Synchronization (The Data Flow):**
+   The continuous stream of location data is pushed directly to the **Firebase Realtime Database**. The Jetpack Compose UI observes these database nodes using Kotlin Flows. As soon as a coordinate changes on the backend, the `LiveTrackingScreen` instantly redraws the map marker, creating a smooth, live-moving effect on the map.
+
+3. **State Management:**
+   The UI is purely data-driven. `TrackingViewModel` and `AuthViewModel` handle the business logic, communicating with Firebase Repositories. The UI layers strictly observe `StateFlow` and react to state emissions (Loading, Success, Error).
+
+4. **Geofencing & Notifications:**
+   When a user defines a Geofence on the map, the coordinates and radius are saved to Firestore. A background worker periodically checks the vehicle's live location against these boundaries. If a boundary is crossed, a trigger is sent via Firebase Cloud Messaging (FCM) directly to the user's device, triggering an `AlertsScreen` notification.
+
+5. **Security & Permissions:**
+   The app implements best practices for Android 14+ permissions, carefully requesting granular location access (Foreground, Background, Precise) and Post Notifications through a dedicated, user-friendly `PermissionSetupScreen`.
+
+## 💼 My Role & Contributions
+* Architected the entire application from scratch using modern Jetpack Compose.
+* Integrated complex map rendering and marker animations using Google Maps Compose.
+* Designed the database schema on Firebase to optimize for rapid read/writes necessary for live tracking.
+* Implemented background services for reliable, battery-optimized location fetching.
+* Ensured a premium, responsive user experience (UI/UX) across various screen sizes.
+
+---
+*Developed by Ankit Saini*

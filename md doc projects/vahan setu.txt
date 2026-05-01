@@ -1,0 +1,69 @@
+# 🚚 Vahan Setu - Digital Transport Management Ecosystem
+
+**Vahan Setu** (also known as BTC Transport) is a comprehensive, multi-role digital logistics and fleet management Android application. Designed with a "Zero-Leaked-Data" philosophy, it offers a secure, real-time ecosystem connecting transporters (admins), drivers, consigners, and staff.
+
+---
+
+## 🛠️ Technology Stack
+*   **Platform:** Android (Java / Kotlin)
+*   **Backend & Database:** Firebase Realtime Database, Firebase Authentication, Firebase Cloud Storage (BOM)
+*   **Maps & Location:** Google Maps API, Google Play Services Location (Real-time GPS Tracking & Background Services)
+*   **UI/UX:** Material Design Components, 3D CardViews, RecyclerViews
+*   **Document Generation:** iText7 Core (for automated PDF generation like Invoices, E-Bilty, and Reports)
+
+---
+
+## 🛡️ Architecture & Security
+*   **100% Privacy & Security:** Built with strict Firebase Security Rules binding users to their own data. Personal information, trip history, and financial records are strictly partitioned.
+*   **Multi-Role Precision System:** Role-based access control (RBAC) ensuring tailored experiences for Super Admins, Admins, Drivers, Consigners, and Staff.
+*   **Real-Time Synchronization:** Instant updates for Service Requests (SR), live tracking, chat, and status changes across all devices using Firebase Realtime Database.
+
+---
+
+## ✨ Core Modules & Features
+
+### 1. 👑 Admin & Fleet Management Panel
+*   **Fleet Control:** Manage trucks, post truck availability, and monitor the entire fleet crew.
+*   **Live Tracking:** GPS-enabled live tracking of all drivers and trucks, including background location services.
+*   **Document Vault:** RTO verification, vehicle document list, expiry alerts, and secure document upload/vault.
+*   **Company Setup:** Manage company profiles, tax invoices, app settings, and data backup & restore.
+
+### 2. 🚚 Driver Panel
+*   **Real-Time Job Dispatch:** Online/Offline toggles, instant Service Request (SR) notifications, and a 5-minute timeout window to accept or reject trips.
+*   **Trip Execution:** Status updates (On Way, Arrived, Completed) and integrated Google Maps navigation.
+*   **Earnings & Ledger:** Daily, weekly, and total earnings tracking directly synced with the admin’s ledger.
+
+### 3. 📦 Consigner & Trip Operations
+*   **Service Requests (SR):** Consigners can create SRs, track shipments in real-time, view history, and rate drivers.
+*   **Logistics & Freight:** City selection, material categorization, dynamic rate calculation, and freight estimation.
+*   **E-POD & Bilty:** Digital Bilty generation, Electronic Proof of Delivery (E-POD) with signature capture, and damage reporting.
+
+### 4. 📈 Finance, Accounting & Khata
+*   **Ledger (Khata) Management:** Master ledger, Party Khata, Truck Khata, and Fleet Ledger tracking.
+*   **Banking & Cash:** Record bank accounts, cash accounts, and manage received/pending payments.
+*   **Advanced Reporting:** Automated Day Book, Profit & Loss statements, Balance Sheets, and expense approvals.
+
+### 5. 💬 Communication & Support
+*   **In-App Chat:** Dedicated chat lists for Admin-to-User communication and support chat.
+*   **Broadcasts:** Send broadcast notifications or messages across the community.
+
+---
+
+## 🔄 How the Workflow Operates (The Trip Lifecycle)
+
+The app is built around a seamless, automated workflow designed to minimize friction and human error in logistics:
+
+1.  **Request Creation:** The Consigner opens their dashboard and creates a new Service Request (SR) detailing the cargo, pickup, and drop locations.
+2.  **Dispatch & Assignment:** The Admin reviews the SR and assigns it to an available, nearby Driver.
+3.  **Driver Action:** The Driver receives a real-time push notification and has a 5-minute window to **Accept** or **Reject**. 
+4.  **In-Transit Tracking:** Once accepted, the Driver's real-time GPS location is broadcasted to both the Admin and the Consigner. The Driver updates the status progressively (*On Way* ➔ *Arrived* ➔ *Completed*).
+5.  **E-POD & Financials:** Upon delivery, the Driver captures the receiver's signature (E-POD). The trip is marked closed, the system automatically calculates freight/expenses, and updates the Ledgers (Khata) and Driver Earnings.
+6.  **Review:** The Consigner rates the driver, completing the cycle.
+
+---
+
+## 💡 Why This Project Stands Out (Portfolio Highlights)
+*   **Complex State Management:** Handling real-time synchronization between 5+ different user roles simultaneously.
+*   **Enterprise-Grade Accounting:** Built a robust double-entry-like ledger system (Khata, Day Book, P&L) natively on mobile.
+*   **Hardware Integration:** Heavy reliance on continuous, optimized background GPS tracking without draining the device battery.
+*   **Digital Transformation:** Converted traditional paper-heavy transport processes (Bilty, PODs, RTO documents) into a seamless digital vault and automated PDF generator.
