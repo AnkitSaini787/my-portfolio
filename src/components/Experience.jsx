@@ -8,7 +8,7 @@ const experiences = [
     id: 1,
     role: "AI Automation Specialist",
     company: "Freelance / Self-Employed",
-    duration: "2023 - Present",
+    duration: "Mar 2026 - Present",
     description: "Built autonomous voice call agents and personal assistants using OpenClaw and Vapi.ai. Designed automated workflows for lead generation via interactive voice calls and SMS/messaging, streamlining customer outreach and support.",
     skills: ["Vapi.ai", "OpenClaw", "AI Voice Agents", "Lead Generation", "Automation"]
   },
@@ -16,7 +16,7 @@ const experiences = [
     id: 2,
     role: "Full Stack Developer",
     company: "Tech Innovators",
-    duration: "Jan 2023 - Present",
+    duration: "Jan 2026 - Present",
     description: "Developed and maintained responsive web applications using React, Next.js, and Tailwind CSS. Implemented complex UI features and integrated RESTful APIs to enhance user experience.",
     skills: ["React", "Next.js", "Tailwind CSS", "Node.js"]
   },
@@ -25,7 +25,7 @@ const experiences = [
     role: "Android Developer",
     smallBadge: "Published apps on Play Store",
     company: "Self-Employed",
-    duration: "Jun 2022 - Dec 2022",
+    duration: "Nov 2025 - Feb 2026",
     description: "Developed native Android applications using Kotlin and Jetpack Compose. Managed the entire application lifecycle, from conception to successfully publishing and maintaining apps on the Google Play Store.",
     skills: ["Kotlin", "Jetpack Compose", "Google Play Console", "Firebase"]
   },
@@ -33,7 +33,7 @@ const experiences = [
     id: 4,
     role: "Freelance Web Developer",
     company: "Self-Employed",
-    duration: "Jan 2021 - May 2022",
+    duration: "Oct 2025 - Dec 2025",
     description: "Designed and built custom websites for local businesses. Handled everything from client communication to deployment and maintenance.",
     skills: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"]
   }
